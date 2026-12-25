@@ -12,6 +12,10 @@ A running light stays on for much of a race. A brake light needs to stand out im
 
 [Controller layout](assets/pcb-layout.png) · [Firmware excerpt](firmware/loop.inc) · [Run the desktop check](#replay-the-visible-code)
 
+## My role and the verification scope
+
+I worked on the rear-light prototype in a three-person team. We documented the circuit, firmware and bench work jointly. The [board layout](assets/pcb-layout.png) and [current measurement](#how-much-current-did-dimming-save) come from that work. The [desktop tests](verify.cpp) added for this portfolio check the red outputs and hazard timer in the surviving firmware excerpt. CAN communication remained unresolved.
+
 ## Why the panel and controller are separate
 
 The available surface was a triangle just **270 mm wide and 125 mm high**, with at most **50 mm** of room behind the car. A single enclosure containing all the electronics and LEDs would have made it hard to reach the board through the carbon-fibre body. We put the light panel against the body and ran a detachable harness to a separate controller box inside.
