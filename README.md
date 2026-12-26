@@ -2,7 +2,7 @@
 
 [![Automated checks](https://github.com/DoubelKiller/ecocar-electronics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DoubelKiller/ecocar-electronics/actions/workflows/ci.yml) · [Engineering portfolio](https://github.com/DoubelKiller)
 
-**Eduard Lych · Electrical Engineering Project · DTU 34720 · Group 1 · Spring 2025**
+**Electrical Engineering Project · DTU 34720 · Spring 2025**
 
 A running light stays on for much of a race. A brake light needs to stand out immediately. Our team used the same lower red strip for both jobs. It runs at **30% duty** during normal driving. Braking switches it to full power and brings on two more red strips.
 
@@ -10,11 +10,11 @@ A running light stays on for much of a race. A brake light needs to stand out im
 
 *The panel on the EcoCar in the workshop. The bottom red row doubles as the running light. The two middle amber rows are split into left and right banks. The top two red rows come on under braking. The paper illustrates the lower row dimmed to distinguish its role.*
 
-[Controller layout](assets/pcb-layout.png) · [Firmware excerpt](firmware/loop.inc) · [Run the desktop check](#replay-the-visible-code)
+[Controller board](assets/pcb-model.png) · [Firmware excerpt](firmware/loop.inc) · [Run the desktop check](#replay-the-visible-code)
 
 ## My role and the verification scope
 
-I worked on the rear-light prototype in a three-person team. We documented the circuit, firmware and bench work jointly. The [board layout](assets/pcb-layout.png) and [current measurement](#how-much-current-did-dimming-save) come from that work. The [desktop tests](verify.cpp) added for this portfolio check the red outputs and hazard timer in the surviving firmware excerpt. CAN communication remained unresolved.
+I worked on the rear-light prototype in a three-person team. We documented the circuit, firmware and bench work jointly. The [board model](assets/pcb-model.png) and [current measurement](#how-much-current-did-dimming-save) come from that work. The [desktop tests](verify.cpp) added for this portfolio check the red outputs and hazard timer in the surviving firmware excerpt. CAN communication remained unresolved.
 
 ## Why the panel and controller are separate
 
@@ -34,11 +34,11 @@ The strips slide into [tapered channels](assets/section.png) that grip them by f
 
 The early project plan called for a separate DC converter and addressable LEDs. The final design used single-colour 12 V strips. Every LED within a given channel follows the same command, so the controller can switch the whole channel together. The strip supply comes directly from the 12 V rail.
 
-| <img src="assets/pcb-layout.png" width="410" alt="Routed PCB with four output stages at the top and the CAN interface at the lower left"> | <img src="assets/pcb-model.png" width="385" alt="Board model showing the connectors, four switches and the Nano Every footprint"> |
+| <img src="assets/pcb-model.png" width="385" alt="Board model with four switch channels and a Nano Every footprint"> | <img src="assets/driver.png" width="365" alt="MOSFET output stage with a gate resistor and a pull-down resistor"> |
 | --- | --- |
-| **Copper layout.** Four outputs along the top edge connect to the lamp harness. The CAN circuit sits at the lower left. | **Board model.** The 60 × 70 mm PCB provides space for the Nano Every in the middle and mounting holes at the corners. |
+| **Controller board.** Four outputs along the top connect to the lamp harness. The 60 × 70 mm board has a Nano Every footprint in the middle and a CAN interface at the lower left. | **One output channel.** A logic signal from the microcontroller switches the strip’s connection to ground. |
 
-Each [output stage](assets/driver.png) uses an IRLZ44N MOSFET to switch the strip’s connection to ground. A 220 Ω resistor sits in the gate path and a 10 kΩ resistor pulls the control signal low when undriven. The microcontroller sets the timing while the MOSFET carries the lamp current.
+Each [output stage](assets/driver.png) uses an IRLZ44N MOSFET. A 220 Ω resistor sits in the gate path and a 10 kΩ resistor pulls the control signal low when undriven. The microcontroller sets the timing while the MOSFET carries the lamp current.
 
 | Channel | Running only | Braking | Indicator behaviour |
 | --- | --- | --- | --- |
@@ -88,6 +88,6 @@ The board includes an MCP251863 CAN controller and transceiver. We did not estab
 
 ## Team and sources
 
-Eduard Lych, Kåre G. and Magnus L. developed the prototype together. The project paper describes the work at team level. The desktop checks and one-hour energy estimate were added for this portfolio.
+A three-person student team developed the prototype and documented the circuit, firmware and bench work jointly. The desktop checks and one-hour energy estimate were added for this portfolio.
 
-The workshop view and mechanical drawings come from the team’s *Økobil Baglyssystem*, figures 2, 3 and 5–7. Sections IV and V describe implementation, current and integration. The bench photos, code and board images come from slides 4–6 of the progress presentation. The assembled hardware montage comes from the final project poster.
+The workshop view and mechanical drawings come from the team’s *Økobil Baglyssystem*, figures 2, 3 and 5–7. Sections IV and V describe implementation, current and integration. The bench photos, code and board model come from slides 4–6 of the progress presentation. The assembled hardware montage comes from the final project poster.
